@@ -11,6 +11,7 @@ import { accountRoutes } from "./api/routes/accounts.js";
 import { healthRoutes } from "./api/routes/health.js";
 import { connectorRoutes } from "./api/routes/connectors.js";
 import { webhookRoutes } from "./api/routes/webhooks.js";
+import { clawRoutes } from "./api/routes/claw.js";
 
 // Register connector adapters (self-registering on import)
 import "./connectors/adapters/manual.js";
@@ -35,6 +36,7 @@ app.route("/api/query", queryRoutes);
 app.route("/api/accounts", accountRoutes);
 app.route("/api/accounts", healthRoutes); // /api/accounts/:id/health
 app.route("/api/connectors", connectorRoutes);
+app.route("/api/claw", clawRoutes);
 
 // Webhook routes (verified per-provider, no API key auth)
 app.route("/api/webhooks", webhookRoutes);
@@ -64,6 +66,10 @@ serve({ fetch: app.fetch, port }, () => {
   console.log("  GET  /api/accounts/:id/health");
   console.log("  GET  /api/connectors");
   console.log("  POST /api/webhooks/:provider");
+  console.log("  GET  /api/claw/status");
+  console.log("  POST /api/claw/trigger/:jobType");
+  console.log("  GET  /api/claw/alerts");
+  console.log("  POST /api/claw/brief/:accountId");
 });
 
 export default app;

@@ -12,6 +12,11 @@
     "db:seed": "tsx seed/demo-data.ts",
     "worker:all": "tsx src/pipeline/start-workers.ts",
     "claw": "tsx src/claw/index.ts",
+    "sync": "tsx src/sync/run-sync.ts",
+    "sync:gmail": "tsx src/sync/run-sync.ts gmail",
+    "sync:slack": "tsx src/sync/run-sync.ts slack",
+    "sync:coda": "tsx src/sync/run-sync.ts coda",
+    "embed": "tsx seed/embed-chunks.ts",
     "test": "vitest"
   },
   "dependencies": {
